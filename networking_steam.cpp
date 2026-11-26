@@ -878,9 +878,20 @@ struct steam_network_client : networking2::network_client
         }
     }
 
+    void terminate() override
+    {
+        if(!base)
+            return;
+
+        base->stop();
+        delete base;
+        base = nullptr;
+    }
+
     ~steam_network_client()
     {
-        base->stop();
+        if(base)
+            base->stop();
 
         SteamAPI_ISteamNetworkingSockets_CloseConnection(sns, conn, 0, nullptr, false);
     }
