@@ -877,6 +877,13 @@ struct steam_network_client : networking2::network_client
                 break;
         }
     }
+
+    ~steam_network_client()
+    {
+        base->stop();
+
+        SteamAPI_ISteamNetworkingSockets_CloseConnection(sns, conn, 0, nullptr, false);
+    }
 };
 
 void client_global_on_status_changed(SteamNetConnectionStatusChangedCallback_t* info)
