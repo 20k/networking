@@ -205,6 +205,8 @@ struct network_base
                 if(!any)
                     std::this_thread::sleep_for(std::chrono::milliseconds(1));
             }
+
+            send_all();
         });
     }
 
