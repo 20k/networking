@@ -15,11 +15,16 @@ namespace networking2
         bool unreliable = false;
     };
 
+    struct read_data : write_data
+    {
+        uint64_t csteam_id = 0;
+    };
+
     struct connection_received_data
     {
         std::vector<uint64_t> new_clients;
         std::vector<uint64_t> disconnected_clients;
-        std::vector<write_data> read_queue;
+        std::vector<read_data> read_queue;
     };
 
     struct connection_send_data

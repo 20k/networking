@@ -174,7 +174,7 @@ struct network_base
     std::vector<write_data> write_msgs;
 
     std::mutex read_lock;
-    std::vector<write_data> read_msgs;
+    std::vector<read_data> read_msgs;
 
     std::mutex disconnect_lock;
     std::vector<uint64_t> force_disconnect;
@@ -365,9 +365,12 @@ struct network_base
             {
                 std::lock_guard guard(read_lock);
 
-                write_data& wd = read_msgs.emplace_back();
+                read_data& wd = read_msgs.emplace_back();
                 wd.data = std::move(data_opt.value());
                 wd.id = (uint64_t)message->m_conn;
+
+                if(message->m_identityPeer.m_eType == k_ESteamNetworkingIdentityType_SteamID)
+                    wd.csteam_id = message->m_identityPeer.GetSteamID64();
 
                 //printf("Id %lli\n", wd.id);
             }
