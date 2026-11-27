@@ -205,6 +205,8 @@ struct network_base
                 if(!any)
                     std::this_thread::sleep_for(std::chrono::milliseconds(1));
             }
+
+            send_all();
         });
     }
 
@@ -879,6 +881,24 @@ struct steam_network_client : networking2::network_client
             default:
                 break;
         }
+    }
+
+    void terminate() override
+    {
+        if(!base)
+            return;
+
+        base->stop();
+        delete base;
+        base = nullptr;
+    }
+
+    ~steam_network_client()
+    {
+        if(base)
+            base->stop();
+
+        SteamAPI_ISteamNetworkingSockets_CloseConnection(sns, conn, 0, nullptr, false);
     }
 };
 

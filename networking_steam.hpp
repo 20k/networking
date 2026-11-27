@@ -54,8 +54,8 @@ namespace networking2
 
     struct network_client
     {
-        virtual bool client_connected_to_server();
-        virtual bool connection_in_progress();
+        virtual bool client_connected_to_server() = 0;
+        virtual bool connection_in_progress() = 0;
 
         virtual void connect(uint64_t csteam_id, uint16_t port, const std::string& address, bool force_ip){assert(false);}
 
