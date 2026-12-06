@@ -571,6 +571,11 @@ struct steam_network_server : networking2::network_server
             opt.SetInt32(k_ESteamNetworkingConfig_SendRateMax, 16 * 1024 * 1024);
         }
 
+        {
+            SteamNetworkingConfigValue_t& opt = cfgs.emplace_back();
+            opt.SetInt32(k_ESteamNetworkingConfig_TimeoutConnected, 10000);
+        }
+
         add_global_shared_opts(cfgs);
 
         //#define LAG
